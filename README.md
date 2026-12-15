@@ -3,14 +3,15 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/kawat7622-collab/Clyde/raw/main/Clyde%20Installer.exe"><img src="https://img.shields.io/badge/Download%20for%20Windows-D97757?style=for-the-badge" alt="Download Clyde for Windows"></a>
+  <a href="https://github.com/kawat7622-collab/Clyde/releases/latest/download/Clyde-Installer.exe"><img src="https://img.shields.io/badge/Download%20for%20Windows-D97757?style=for-the-badge" alt="Download Clyde for Windows"></a>
+  <a href="https://clyde-3.gitbook.io/clyde-docs/"><img src="https://img.shields.io/badge/Read%20the%20docs-3F3E3A?style=for-the-badge" alt="Read Clyde's docs"></a>
 </p>
 
 <p align="center">For Windows 10 and 11 (64-bit)</p>
 
 Clyde is a small Windows app that guards your **Discord token**, the key Discord keeps on your PC so you stay logged in. Token grabbers steal it so someone else can use your account. Clyde watches every place the token is kept and closes a grabber the moment it opens it.
 
-Everything happens on your PC. Clyde never goes online and never reads your token.
+Everything happens on your PC. Clyde never reads your token, and it goes online only to check for updates.
 
 <p align="center">
   <img src="assets/activity.png" alt="Clyde's Activity page, after it closed a Python grabber" width="720">
@@ -26,10 +27,12 @@ Everything happens on your PC. Clyde never goes online and never reads your toke
 - **Lets you decide.** Allow a program you trust, block it again, or delete a grabber for good.
 - **Tells you right away** with a small pop-up in the corner of your screen.
 - **Stays out of the way.** Clyde starts with Windows, keeps protecting you from next to the clock, and uses next to no CPU and only a few MB of memory while its window is closed.
+- **Keeps itself up to date.** Clyde installs new versions by itself, and checks that each one is signed by its maker first.
+- **Help is one click away.** **Help & docs** in Clyde opens the [Clyde docs](https://clyde-3.gitbook.io/clyde-docs/) in your browser.
 
 ## Install
 
-1. Download **[Clyde Installer.exe](https://github.com/kawat7622-collab/Clyde/raw/main/Clyde%20Installer.exe)**.
+1. Download **[Clyde-Installer.exe](https://github.com/kawat7622-collab/Clyde/releases/latest/download/Clyde-Installer.exe)**. The link always gives the newest version.
 2. Open it and choose **Yes** when Windows asks if it may make changes to your device.
 3. Choose **Install**, and then **Open Clyde**.
 
@@ -42,7 +45,7 @@ The installer puts Clyde in `C:\Program Files\Clyde`, adds a shortcut to the des
 > [!NOTE]
 > The installer isn't signed with a code signing certificate yet, so Windows SmartScreen may say **Windows protected your PC**. Choose **More info** and then **Run anyway**, but only if you downloaded Clyde from this page.
 
-**Update:** download the newest **Clyde Installer.exe** and open it. It closes Clyde, puts in the new version and starts it again. Your settings and allowed programs stay.
+**Update:** Clyde updates itself. It checks [its releases](https://github.com/kawat7622-collab/Clyde/releases) a minute after it starts and every 6 hours, and installs a new version in the background, or when you close its window. Your settings and allowed programs stay. You can turn this off in **Settings > Updates**, and update by hand by opening a newer installer.
 
 **Uninstall:** open **Settings > Apps > Installed apps** in Windows, find **Clyde** and choose **Uninstall**. Tick **Also delete my settings and allowed programs** if you want those gone too.
 
@@ -57,7 +60,9 @@ The installer puts Clyde in `C:\Program Files\Clyde`, adds a shortcut to the des
 
 ## Privacy
 
-- **Clyde never connects to the internet.** No account, no cloud, no telemetry and no ads. There is no network code in Clyde at all.
+- **Clyde goes online only to check for updates.** It downloads a small file from this page's releases, and the new installer when there is one. It sends nothing about you: GitHub only sees an ordinary download from your internet address. No account, no cloud, no telemetry and no ads. You can turn updates off in **Settings > Updates**.
+- **Updates are signed.** Each release comes with a file signed with Clyde's release key, which only Clyde's maker has. Clyde runs a new installer only if it matches that file exactly, so a changed download, or a release someone else put here, is never run.
+- **Help & docs** only opens the docs in your browser.
 - **Clyde never reads your token.** It only notices which program opens the files your token is kept in.
 - **The activity log lives in memory only.** It is gone when Clyde quits or your PC restarts.
 - **Clyde saves only your settings and the programs you allowed**, in `%LOCALAPPDATA%\Clyde\settings.json`.
@@ -79,3 +84,7 @@ Clyde is a strong extra layer, not an antivirus.
 - It doesn't scan for or remove malware. Keep Windows Security or another antivirus on.
 
 If Clyde blocked a grabber, change your Discord password, delete the grabber with **Delete file**, and run a full scan with your antivirus.
+
+## Help
+
+Read the **[Clyde docs](https://clyde-3.gitbook.io/clyde-docs/)**, or click **Help & docs** at the bottom of Clyde's sidebar.
