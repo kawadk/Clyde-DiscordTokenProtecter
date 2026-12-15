@@ -64,6 +64,7 @@ The installer puts Clyde in `C:\Program Files\Clyde`, adds a shortcut to the des
 - **Updates are signed.** Each release comes with a file signed with Clyde's release key, which only Clyde's maker has. Clyde runs a new installer only if it matches that file exactly, so a changed download, or a release someone else put here, is never run.
 - **Help & docs** only opens the docs in your browser.
 - **Clyde never reads your token.** It only notices which program opens the files your token is kept in.
+- **Clyde doesn't read the memory of other programs.** It gets what it needs from Windows: the name of each file a program opens, and how the program was started.
 - **The activity log lives in memory only.** It is gone when Clyde quits or your PC restarts.
 - **Clyde saves only your settings and the programs you allowed**, in `%LOCALAPPDATA%\Clyde\settings.json`.
 
