@@ -28,7 +28,7 @@ Everything happens on your PC. Clyde never reads your token, and it goes online 
 - **Lets you decide.** Allow a program you trust, block it again, or delete a grabber for good. What you allow is the file itself, so another file in its place is closed.
 - **Tells you right away** with a small pop-up in the corner of your screen.
 - **Stays out of the way.** Clyde starts with Windows, keeps protecting you from next to the clock, and uses next to no CPU and only a few MB of memory while its window is closed.
-- **Keeps itself up to date.** Clyde installs new versions by itself, and checks that each one is signed by its maker first.
+- **Updates with one click, or by itself.** Click **Check now** to get the newest version, or let Clyde install new versions by itself. It checks that each one is signed by its maker first.
 - **Help is one click away.** **Help & docs** in Clyde opens the [Clyde docs](https://clyde-3.gitbook.io/clyde-docs/) in your browser.
 
 ## Install
@@ -46,7 +46,7 @@ The installer puts Clyde in `C:\Program Files\Clyde`, adds a shortcut to the des
 > [!NOTE]
 > The installer isn't signed with a code signing certificate yet, so Windows SmartScreen may say **Windows protected your PC**. Choose **More info** and then **Run anyway**, but only if you downloaded Clyde from this page.
 
-**Update:** Clyde updates itself. It checks [its releases](https://github.com/kawat7622-collab/Clyde/releases) a minute after it starts and every 6 hours, and installs a new version in the background, or when you close its window. Your settings and allowed programs stay. You can turn this off in **Settings > Updates**, and update by hand by opening a newer installer.
+**Update:** open **Settings > Updates** in Clyde and click **Check now**. Or turn on **Update Clyde automatically** there, which is off by default: Clyde then checks [its releases](https://github.com/kawat7622-collab/Clyde/releases) a minute after it starts and every 6 hours, and installs a new version in the background, or when you close its window. You can also open a newer installer. Your settings and allowed programs stay.
 
 **Uninstall:** open **Settings > Apps > Installed apps** in Windows, find **Clyde** and choose **Uninstall**. Tick **Also delete my settings and allowed programs** if you want those gone too.
 
@@ -61,7 +61,7 @@ The installer puts Clyde in `C:\Program Files\Clyde`, adds a shortcut to the des
 
 ## Privacy
 
-- **Clyde goes online only to check for updates.** It downloads a small file from this page's releases, and the new installer when there is one. It sends nothing about you: GitHub only sees an ordinary download from your internet address. No account, no cloud, no telemetry and no ads. You can turn updates off in **Settings > Updates**.
+- **Clyde goes online only to check for updates**, and only when you click **Check now** or turn on automatic updates. It downloads a small file from this page's releases, and the new installer when there is one. It sends nothing about you: GitHub only sees an ordinary download from your internet address. No account, no cloud, no telemetry and no ads.
 - **Updates are signed.** Each release comes with a file signed with Clyde's release key, which only Clyde's maker has. Clyde runs a new installer only if it matches that file exactly, so a changed download, or a release someone else put here, is never run.
 - **Help & docs** only opens the docs in your browser.
 - **Clyde never reads your token.** It only notices which program opens the files your token is kept in.
