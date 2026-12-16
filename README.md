@@ -21,7 +21,7 @@ Everything happens on your PC. Clyde never reads your token, and it goes online 
 
 - **Closes grabbers fast.** Windows tells Clyde about every file open, so it closes a grabber within a fraction of a second, usually in less than a tenth. A very fast one can still read the token first: see [Good to know](#good-to-know).
 - **Guards every place your token is kept**, in every profile: the Discord apps (Discord, PTB, Canary and Development), Discord's own code, Vesktop and other Discord apps, Chrome, Edge, Brave and other Chromium browsers, Opera and Opera GX, and Firefox and browsers built on it.
-- **Leaves Discord and your browser alone.** A program may always open its own files, as long as it is signed by its maker.
+- **Leaves Discord and your browser alone.** A program may always open its own files, as long as it is signed by its maker. A copy of Discord outside Discord's own folder doesn't count.
 - **Catches scripts.** When Python, Node.js, PowerShell or another script runner opens your token, Clyde finds the script behind it, for example `Grabber.py`, and closes it together with the window that started it.
 - **Shows you who it was.** The activity log lists every program that opened your token, with its file, publisher and what started it.
 - **Says only what it knows.** A line says **Blocked** once Windows confirms that the program is closed, and shows how long it took. If the program closed by itself first, or Clyde couldn't close it, the line says that.
@@ -57,7 +57,7 @@ The installer puts Clyde in `C:\Program Files\Clyde`, adds a shortcut to the des
 | **Left alone** | The owner of the files, such as Discord opening Discord's files, and Windows itself | Nothing |
 | **Allowed** | Programs you allowed, as long as the file hasn't changed. A signed program may update itself, as long as the same maker signed it | Leaves them alone and logs them |
 | **Blocked** | Every other program, including unknown programs, scripts and command tools such as PowerShell and curl | Closes it and everything it started |
-| **Detected** | Apps installed in Program Files, and programs that pretend to be Discord but aren't signed | Logs them but doesn't close them, so Clyde never breaks an installed app |
+| **Detected** | Apps installed in Program Files, and programs that may be the real Discord or browser, when Clyde can't be sure | Logs them but doesn't close them, so Clyde never breaks an installed app |
 
 ## Privacy
 
