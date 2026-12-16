@@ -46,7 +46,7 @@ The installer puts Clyde in `C:\Program Files\Clyde`, adds a shortcut to the des
 > [!NOTE]
 > The installer isn't signed with a code signing certificate yet, so Windows SmartScreen may say **Windows protected your PC**. Choose **More info** and then **Run anyway**, but only if you downloaded Clyde from this page.
 
-**Update:** open **Settings > Updates** in Clyde and click **Check now**. Or turn on **Update Clyde automatically** there, which is off by default: Clyde then checks [its releases](https://github.com/kawat7622-collab/Clyde/releases) a minute after it starts and every 6 hours, and installs a new version in the background, or when you close its window. You can also open a newer installer. Your settings and allowed programs stay.
+**Update:** open **Settings > Updates** in Clyde and click **Check now**. Or turn on **Update Clyde automatically** there, which is off by default: Clyde then checks [its releases](https://github.com/kawat7622-collab/Clyde/releases) a minute after it starts and every 3 minutes after that, and installs a new version right away. You can also open a newer installer. Your settings and allowed programs stay.
 
 **Uninstall:** open **Settings > Apps > Installed apps** in Windows, find **Clyde** and choose **Uninstall**. Tick **Also delete my settings and allowed programs** if you want those gone too.
 
