@@ -9,7 +9,7 @@
 
 <p align="center">For Windows 10 and 11 (64-bit)</p>
 
-Clyde is a small Windows app that guards your **Discord token**, the key Discord keeps on your PC so you stay logged in. Token grabbers steal it so someone else can use your account. Clyde watches every place the token is kept and closes a grabber the moment it opens it.
+Clyde is a small Windows app that guards your **Discord token**, the key Discord keeps on your PC so you stay logged in. Token grabbers steal it so someone else can use your account. Clyde watches every place the token is kept and closes a grabber right after it opens it.
 
 Everything happens on your PC. Clyde never reads your token, and it goes online only to check for updates.
 
@@ -19,12 +19,13 @@ Everything happens on your PC. Clyde never reads your token, and it goes online 
 
 ## Features
 
-- **Stops grabbers on the spot.** Windows tells Clyde about every file open, so it closes a grabber within a fraction of a second, usually in less than a tenth.
+- **Closes grabbers fast.** Windows tells Clyde about every file open, so it closes a grabber within a fraction of a second, usually in less than a tenth. A very fast one can still read the token first: see [Good to know](#good-to-know).
 - **Guards every place your token is kept**, in every profile: the Discord apps (Discord, PTB, Canary and Development), Discord's own code, Vesktop and other Discord apps, Chrome, Edge, Brave and other Chromium browsers, Opera and Opera GX, and Firefox and browsers built on it.
 - **Leaves Discord and your browser alone.** A program may always open its own files, as long as it is signed by its maker.
 - **Catches scripts.** When Python, Node.js, PowerShell or another script runner opens your token, Clyde finds the script behind it, for example `Grabber.py`, and closes it together with the window that started it.
 - **Shows you who it was.** The activity log lists every program that opened your token, with its file, publisher and what started it.
-- **Lets you decide.** Allow a program you trust, block it again, or delete a grabber for good.
+- **Says only what it knows.** A line says **Blocked** once Windows confirms that the program is closed, and shows how long it took. If the program closed by itself first, or Clyde couldn't close it, the line says that.
+- **Lets you decide.** Allow a program you trust, block it again, or delete a grabber for good. What you allow is the file itself, so another file in its place is closed.
 - **Tells you right away** with a small pop-up in the corner of your screen.
 - **Stays out of the way.** Clyde starts with Windows, keeps protecting you from next to the clock, and uses next to no CPU and only a few MB of memory while its window is closed.
 - **Keeps itself up to date.** Clyde installs new versions by itself, and checks that each one is signed by its maker first.
@@ -54,7 +55,7 @@ The installer puts Clyde in `C:\Program Files\Clyde`, adds a shortcut to the des
 | | Who | What Clyde does |
 | --- | --- | --- |
 | **Left alone** | The owner of the files, such as Discord opening Discord's files, and Windows itself | Nothing |
-| **Allowed** | Programs you allowed | Leaves them alone and logs them |
+| **Allowed** | Programs you allowed, as long as the file hasn't changed. A signed program may update itself, as long as the same maker signed it | Leaves them alone and logs them |
 | **Blocked** | Every other program, including unknown programs, scripts and command tools such as PowerShell and curl | Closes it and everything it started |
 | **Detected** | Apps installed in Program Files, and programs that pretend to be Discord but aren't signed | Logs them but doesn't close them, so Clyde never breaks an installed app |
 
@@ -66,7 +67,7 @@ The installer puts Clyde in `C:\Program Files\Clyde`, adds a shortcut to the des
 - **Clyde never reads your token.** It only notices which program opens the files your token is kept in.
 - **Clyde doesn't read the memory of other programs.** It gets what it needs from Windows: the name of each file a program opens, and how the program was started.
 - **The activity log lives in memory only.** It is gone when Clyde quits or your PC restarts.
-- **Clyde saves only your settings and the programs you allowed**, in `%LOCALAPPDATA%\Clyde\settings.json`.
+- **Clyde saves only your settings and the programs you allowed**, in the Windows registry under `HKEY_LOCAL_MACHINE\SOFTWARE\Clyde`. Only administrators can open it, so a grabber without administrator rights can't allow itself or turn Clyde off.
 
 The installer goes online only to download .NET from Microsoft, and only when your PC doesn't have it.
 
