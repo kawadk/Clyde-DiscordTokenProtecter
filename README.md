@@ -25,6 +25,8 @@ Everything happens on your PC. Clyde never reads your token, and it goes online 
 - **Catches scripts.** When Python, Node.js, PowerShell or another script runner opens your token, Clyde finds the script behind it, for example `Grabber.py`, and closes it together with the window that started it.
 - **Shows you who it was.** The activity log lists every program that opened your token, with its file, publisher and what started it.
 - **Says only what it knows.** A line says **Blocked** once Windows confirms that the program is closed, and shows how long it took. If the program closed by itself first, or Clyde couldn't close it, the line says that.
+- **Keeps what really happened.** A line in the log never changes afterwards. Next to it you see whether the program is allowed now.
+- **Checks itself.** The **Statistics** page shows whether every part of Clyde works, how many programs opened your token and how fast Clyde closed them. If something keeps Clyde from protecting you, it says so.
 - **Lets you decide.** Allow a program you trust, block it again, or delete a grabber for good. What you allow is the file itself, so another file in its place is closed.
 - **Tells you right away** with a small pop-up in the corner of your screen.
 - **Stays out of the way.** Clyde starts with Windows, keeps protecting you from next to the clock, and uses next to no CPU and only a few MB of memory while its window is closed.
@@ -46,9 +48,9 @@ The installer puts Clyde in `C:\Program Files\Clyde`, adds a shortcut to the des
 > [!NOTE]
 > The installer isn't signed with a code signing certificate yet, so Windows SmartScreen may say **Windows protected your PC**. Choose **More info** and then **Run anyway**, but only if you downloaded Clyde from this page.
 
-**Update:** open **Settings > Updates** in Clyde and click **Check now**. Or turn on **Update Clyde automatically** there, which is off by default: Clyde then checks [its releases](https://github.com/kawat7622-collab/Clyde/releases) a minute after it starts and every 3 minutes after that, and installs a new version right away. You can also open a newer installer. Your settings and allowed programs stay.
+**Update:** open **Settings > Updates** in Clyde and click **Check now**. Or turn on **Update Clyde automatically** there, which is off by default: Clyde then checks [its releases](https://github.com/kawat7622-collab/Clyde/releases) a minute after it starts and every 3 minutes after that, and installs a new version right away. You can also open a newer installer. Your settings, allowed programs and statistics stay.
 
-**Uninstall:** open **Settings > Apps > Installed apps** in Windows, find **Clyde** and choose **Uninstall**. Tick **Also delete my settings and allowed programs** if you want those gone too.
+**Uninstall:** open **Settings > Apps > Installed apps** in Windows, find **Clyde** and choose **Uninstall**. Tick **Also delete my settings, allowed programs and statistics** if you want those gone too.
 
 ## How Clyde decides
 
@@ -66,8 +68,8 @@ The installer puts Clyde in `C:\Program Files\Clyde`, adds a shortcut to the des
 - **Help & docs** only opens the docs in your browser.
 - **Clyde never reads your token.** It only notices which program opens the files your token is kept in.
 - **Clyde doesn't read the memory of other programs.** It gets what it needs from Windows: the name of each file a program opens, and how the program was started.
-- **The activity log lives in memory only.** It is gone when Clyde quits or your PC restarts.
-- **Clyde saves only your settings and the programs you allowed**, in the Windows registry under `HKEY_LOCAL_MACHINE\SOFTWARE\Clyde`. Only administrators can open it, so a grabber without administrator rights can't allow itself or turn Clyde off.
+- **The activity log lives in memory only.** It is gone when Clyde quits or your PC restarts. Clyde keeps only how many programs there were, for the **Statistics** page, and not which ones.
+- **Clyde saves only your settings, the programs you allowed and the numbers on the Statistics page**, in the Windows registry under `HKEY_LOCAL_MACHINE\SOFTWARE\Clyde`. Only administrators can open it, so a grabber without administrator rights can't allow itself or turn Clyde off.
 
 The installer goes online only to download .NET from Microsoft, and only when your PC doesn't have it.
 
@@ -82,6 +84,7 @@ If Windows can't give Clyde these notices, Clyde checks every few seconds instea
 Clyde is a strong extra layer, not an antivirus.
 
 - It reacts right after a file is opened, so a very fast grabber may read your token before Clyde closes it. Keep **two-factor authentication** on in Discord.
+- It can't hold back a grabber with administrator rights. Keep **User Account Control** on in Windows, so it asks before a program gets them. Clyde tells you on its **Statistics** page when it is off.
 - It guards the token on your disk. It doesn't stop fake login pages, QR code login scams, or plugins and scripts that run inside Discord or your browser.
 - It doesn't scan for or remove malware. Keep Windows Security or another antivirus on.
 
