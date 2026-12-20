@@ -27,15 +27,16 @@ Everything happens on your PC. Clyde never reads your token, and it goes online 
 - **Shows you who it was.** The activity log lists every program that opened your token, with its file, publisher and what started it.
 - **Says only what it knows.** A line says **Closed** once Windows confirms that the program is closed, and shows how long it took and why Clyde closed it. Closed doesn't mean that nothing was read, and Clyde says so. If the program closed by itself first, or Clyde couldn't close it, the line says that.
 - **Keeps what really happened.** A line in the log never changes afterwards. Next to it you see whether the program is allowed now.
+- **A timeline of Clyde itself.** Next to the log, the **Timeline** shows when protection was turned on or off, when the state changed, when the self-test passed, when the driver stopped or came back, when Windows or Clyde was updated, and every change to your allowed programs, for 90 days.
 - **Checks itself.** The top of the window says in one line how well you are protected, with the driver, the service, real-time monitoring, the last self-test and how long Clyde has protected you right under it. Clyde tests its own protection, also after the PC wakes up and after a Windows update. **Health** on the **Statistics** page shows each part of Clyde with what to do when it doesn't work.
-- **Shows what it has done.** The **Statistics** page shows how many programs opened your token and how fast Clyde closed them, with the average, median, P95 and P99, for the last 24 hours, 7 days, 30 days or all time.
+- **Shows what it has done.** The **Statistics** page shows how many programs opened your token and how fast Clyde closed them, with a chart of every response time and the average, median, P95 and P99, for the last 24 hours, 7 days, 30 days or all time. Days begin at midnight on your PC's clock, and the page says where the period begins.
 - **Notices tampering.** Clyde seals the settings that decide about programs. When something else changes or damages them, Clyde uses its copy, puts them back and tells you.
 - **Monitoring only**, if you want to see first what Clyde would close. It then logs every program and closes none.
 - **Lets you decide.** Allow a program you trust, block it again, or delete a grabber for good. What you allow is the file itself, so another file in its place is closed.
 - **Tells you right away** with a small pop-up in the corner of your screen: which program, who made it, where it is, when, why Clyde reacted and what to do.
 - **Stays out of the way.** The service uses next to no CPU and 11 to 22 MB of memory in our tests. Clyde's window, with the bunny next to the clock and the pop-ups, starts when you sign in.
 - **Updates with one click, or by itself.** Click **Check now** to get the newest version, or let Clyde install new versions by itself. It checks that each one is signed by its maker first.
-- **Help is one click away.** **Help & docs** in Clyde opens the [Clyde docs](https://clyde-3.gitbook.io/clyde-docs/) in your browser. If someone helps you, **Export report** in **Settings** saves a text file that says how each part of Clyde is doing, without program names, the log, your name, your folders or your PC's name.
+- **Help is one click away.** **Help & docs** in Clyde opens the [Clyde docs](https://clyde-3.gitbook.io/clyde-docs/) in your browser. If someone helps you, **Export report** in **Settings** saves a text file that says how each part of Clyde is doing, without program names, the log, your name, your folders or your PC's name. **Save report** next to it makes a security report for yourself, a page with everything: the state, the numbers, the timeline, your allowed programs and the latest lines of the log.
 
 ## Install
 
@@ -75,8 +76,9 @@ The installer puts Clyde in `C:\Program Files\Clyde`, installs the **Clyde Prote
 - **Clyde never reads your token.** It only notices which program opens the files your token is kept in.
 - **Clyde doesn't read the memory of other programs.** It gets what it needs from Windows: the name of each file a program opens, and how the program was started.
 - **The activity log lives in memory only.** It is gone when your PC restarts or Clyde updates. Clyde keeps only how many programs there were and in which hour or day, for the **Statistics** page, and not which ones.
-- **Clyde saves only your settings, the programs you allowed and the numbers on the Statistics page**, in the Windows registry under `HKEY_LOCAL_MACHINE\SOFTWARE\Clyde`. Only administrators can open it, so a grabber without administrator rights can't allow itself or turn Clyde off.
-- **The diagnostic report is made only when you click Export report**, and saved where you choose. Clyde never sends it anywhere.
+- **Clyde saves only your settings, the programs you allowed, the timeline and the numbers on the Statistics page**, in the Windows registry under `HKEY_LOCAL_MACHINE\SOFTWARE\Clyde`. Only administrators can open it, so a grabber without administrator rights can't allow itself or turn Clyde off.
+- **The timeline names only programs you allowed**, never one that Clyde closed or logged. It keeps at most 300 lines for 90 days, and **Clear log** deletes it.
+- **The reports are made only when you click Export report or Save report**, and saved where you choose. Clyde never sends them anywhere. The security report has the names and folders of programs, so think before you share it; the diagnostic report has none.
 - **Windows' Event Viewer** gets a short line when Clyde's protection starts, stops or repairs itself. It never names the programs that opened your token.
 
 The installer goes online only to download .NET from Microsoft, and only when your PC doesn't have it.
