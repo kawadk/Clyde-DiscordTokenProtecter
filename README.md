@@ -9,7 +9,7 @@
 
 <p align="center">For Windows 10 and 11 (64-bit)</p>
 
-Clyde is a small Windows app that guards your **Discord token**, the key Discord keeps on your PC so you stay logged in. Token grabbers steal it so someone else can use your account. Clyde watches every place the token is kept and closes a grabber right after it opens it, from the moment Windows starts.
+Clyde is a small Windows app that guards your **Discord token**, the key Discord keeps on your PC so you stay logged in. Token grabbers steal it so someone else can use your account. Clyde watches every place the token is kept, holds the token files while no other program has them open so a grabber waits until Clyde has checked it, and closes a grabber before it gets the file, or right after it opened one Clyde couldn't hold. From the moment Windows starts, and without a driver.
 
 Everything happens on your PC. Clyde never reads your token, and it goes online only to check for updates.
 
@@ -19,7 +19,8 @@ Everything happens on your PC. Clyde never reads your token, and it goes online 
 
 ## Features
 
-- **Closes grabbers fast.** Windows tells Clyde about every file open, so it closes a grabber within a fraction of a second, usually in less than a tenth. A very fast one can still read the token first: see [Good to know](#good-to-know).
+- **Stops grabbers at the file.** While no other program has a token file open, Clyde holds it with a part of Windows any program may use. A program that opens it waits until Clyde has checked who it is, and a grabber is closed while it waits, before it has your token. Discord and your browsers get their files, and nothing waits for more than 3 seconds.
+- **Closes grabbers fast.** When Discord or your browser has a token file open, Clyde can't hold it without making Discord hang. Windows tells Clyde about every file open, so it closes a grabber within a fraction of a second, usually in less than a tenth. A very fast one can still read the token first: see [Good to know](#good-to-know).
 - **Protects from the moment Windows starts.** Clyde Protection, a small Windows service, does the work, also when Clyde's window is closed, before you sign in, and for everyone who uses the PC. If it crashes, Windows starts it again within seconds.
 - **Guards every place your token is kept**, in every profile: the Discord apps (Discord, PTB, Canary and Development), Discord's own code, Vesktop and other Discord apps, Chrome, Edge, Brave and other Chromium browsers, Opera and Opera GX, and Firefox and browsers built on it.
 - **Leaves Discord and your browser alone.** A program may always open its own files, as long as it is signed by its maker. A copy of Discord outside Discord's own folder doesn't count.
@@ -27,14 +28,14 @@ Everything happens on your PC. Clyde never reads your token, and it goes online 
 - **Shows you who it was.** The activity log lists every program that opened your token, with its file, publisher and what started it.
 - **Says only what it knows.** A line says **Closed** once Windows confirms that the program is closed, and shows how long it took and why Clyde closed it. Closed doesn't mean that nothing was read, and Clyde says so. If the program closed by itself first, or Clyde couldn't close it, the line says that.
 - **Keeps what really happened.** A line in the log never changes afterwards. Next to it you see whether the program is allowed now.
-- **A timeline of Clyde itself.** Next to the log, the **Timeline** shows when protection was turned on or off, when the state changed, when the self-test passed, when the driver stopped or came back, when Windows or Clyde was updated, and every change to your allowed programs, for 90 days.
-- **Checks itself.** The top of the window says in one line how well you are protected, with the driver, the service, real-time monitoring, the last self-test and how long Clyde has protected you right under it. Clyde tests its own protection, also after the PC wakes up and after a Windows update. **Health** on the **Statistics** page shows each part of Clyde with what to do when it doesn't work.
+- **A timeline of Clyde itself.** Next to the log, the **Timeline** shows when protection was turned on or off, when the state changed, when the self-test passed, when Windows or Clyde was updated, and every change to your allowed programs, for 90 days.
+- **Checks itself.** The top of the window says in one line how well you are protected (**Protection active**, **Monitoring only**, **Protection degraded**, **Protection disabled** or **Critical error**). Clyde also checks its own program files. Clyde tests its own protection, also after the PC wakes up and after a Windows update. **Health** on the **Statistics** page shows each part of Clyde in a word, and what to do about a part that doesn't work.
 - **Shows what it has done.** The **Statistics** page shows how many programs opened your token and how fast Clyde closed them, with a chart of every response time and the average, median, P95 and P99, for the last 24 hours, 7 days, 30 days or all time. Days begin at midnight on your PC's clock, and the page says where the period begins.
 - **Notices tampering.** Clyde seals the settings that decide about programs. When something else changes or damages them, Clyde uses its copy, puts them back and tells you.
 - **Keeps what it saved, or tells you.** When Windows doesn't let Clyde save its timeline or statistics, it tries again every minute, and after three failures in a row **Health** says so. It never writes over what it saved before. **Clear log** deletes everything or nothing, and says which.
 - **Monitoring only**, if you want to see first what Clyde would close. It then logs every program and closes none.
 - **Lets you decide.** Allow a program you trust, block it again, or delete a grabber for good. What you allow is the file itself, so another file in its place is closed.
-- **Tells you right away** with a small pop-up in the corner of your screen: which program, who made it, where it is, when, why Clyde reacted and what to do.
+- **Tells you right away** with a small pop-up in the corner of your screen: which program, and what Clyde did. **See details** opens its line in the log, with the file, who made it, what started it and why Clyde reacted.
 - **Stays out of the way.** The service uses next to no CPU and about 13 MB of memory when nothing happens in our tests, and at most 50 MB while every processor opened files at once. Clyde's window, with the bunny next to the clock and the pop-ups, starts when you sign in.
 - **Updates with one click, or by itself.** Click **Check now** to get the newest version, or let Clyde install new versions by itself. It checks that each one is signed by its maker first.
 - **Help is one click away.** **Help & docs** in Clyde opens the [Clyde docs](https://clyde-3.gitbook.io/clyde-docs/) in your browser. If someone helps you, **Export report** in **Settings** saves a text file that says how each part of Clyde is doing, without program names, the log, your name, your folders or your PC's name. **Save report** next to it makes a security report for yourself, a page with everything: the state, the numbers, the timeline, your allowed programs and the latest lines of the log.
@@ -90,13 +91,13 @@ Windows only tells administrators about file opens as they happen, so the **Clyd
 
 If Windows can't give Clyde these notices, Clyde checks every few seconds instead, and its window says **Protection degraded**. If the service can't run, Clyde's window protects you by itself and says so.
 
-**Why "Partially protected"?** That is the normal state of this version. Clyde closes a grabber right after it opened your token. To refuse the open itself, Clyde needs a file protection driver. It is written, but Windows only loads drivers that Microsoft has signed, and that hasn't happened yet. Before Clyde installs or starts it, Clyde checks Microsoft's signature itself. Only with it, and after it passed its self-test, does Clyde say **Fully protected**.
+**The access gate.** Clyde holds each token file that no other program has open with an opportunistic lock, which Windows offers every program. When another program opens the file, Windows makes it wait and tells Clyde who it is. Clyde lets Discord, your browsers, Windows itself and the programs you allowed through, and closes a program it doesn't trust while it still waits. A program never waits more than 3 seconds, so Discord never hangs on Clyde. Clyde has no driver, needs none, and never turns a Windows protection off.
 
 ## Good to know
 
 Clyde is a strong extra layer, not an antivirus.
 
-- It reacts right after a file is opened, so a very fast grabber may read your token before Clyde closes it. In our tests on one PC, Clyde closed every test program 16 to 36 ms after it read the file, and those that sent what they read within that time got it out first: 6 of 20. Keep **two-factor authentication** on in Discord.
+- While Discord or your browser has a token file open, Clyde can't hold it, and reacts right after the file is opened. A very fast grabber may read your token before Clyde closes it. In our tests of 2.3.0 on one PC, Clyde closed every test program 16 to 36 ms after it read the file, and those that sent what they read within that time got it out first: 6 of 20. Keep **two-factor authentication** on in Discord.
 - It can't hold back a grabber with administrator rights: such a program can stop the service. Keep **User Account Control** on in Windows, so it asks before a program gets them. Clyde tells you on its **Statistics** page when it is off.
 - It guards the token on your disk. It doesn't stop fake login pages, QR code login scams, or plugins and scripts that run inside Discord or your browser.
 - It doesn't scan for or remove malware. Keep Windows Security or another antivirus on.
