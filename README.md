@@ -11,7 +11,7 @@
 
 Clyde is a small Windows app that guards your **Discord token**, the key Discord keeps on your PC so you stay logged in. Token grabbers steal it so someone else can use your account. Clyde watches every place the token is kept, holds the token files while no other program has them open so a grabber waits until Clyde has checked it, and closes a grabber before it gets the file, or right after it opened one Clyde couldn't hold. From the moment Windows starts, and without a driver.
 
-Everything happens on your PC. Clyde never reads your token, and it goes online only to check for updates.
+Everything happens on your PC. Clyde never reads your token, and it goes online only to check for updates of itself and of its threat database, and to VirusTotal only if you turn that on.
 
 <p align="center">
   <img src="assets/activity.png" alt="Clyde's Activity page, after it closed a Python grabber" width="720">
@@ -29,11 +29,11 @@ Everything happens on your PC. Clyde never reads your token, and it goes online 
 - **Says only what it knows.** A line says **Closed** once Windows confirms that the program is closed, and shows how long it took and why Clyde closed it. Closed doesn't mean that nothing was read, and Clyde says so. If the program closed by itself first, or Clyde couldn't close it, the line says that.
 - **Keeps what really happened.** A line in the log never changes afterwards. Next to it you see whether the program is allowed now.
 - **A timeline of Clyde itself.** Next to the log, the **Timeline** shows when protection was turned on or off, when the state changed, when the self-test passed, when Windows or Clyde was updated, and every change to your allowed programs, for 90 days.
-- **Checks itself.** The top of the window says in one line how well you are protected (**Protection active**, **Monitoring only**, **Protection degraded**, **Protection disabled** or **Critical error**). Clyde also checks its own program files. Clyde tests its own protection, also after the PC wakes up and after a Windows update. **Health** on the **Statistics** page shows each part of Clyde in a word, and what to do about a part that doesn't work. A line under the state says what protects your token files right now: held before a program gets them (**Preventive**), closed right after (**Reactive**), only partly for a while, or not at all, with how many files Clyde holds. No made-up percentage.
+- **Checks itself.** The top of the window says in one line how well you are protected (**Protection active**, **Protection degraded**, **Protection disabled** or **Critical error**). Clyde also checks its own program files. Clyde tests its own protection, also after the PC wakes up and after a Windows update. **Health** on the **Statistics** page shows each part of Clyde in a word, and what to do about a part that doesn't work. A line under the state says what protects your token files right now: held before a program gets them (**Preventive**), closed right after (**Reactive**), only partly for a while, or not at all, with how many files Clyde holds. No made-up percentage.
 - **Shows what it has done.** The **Statistics** page shows how many programs opened your token and how fast Clyde closed them, with a chart of every response time and the average, median, P95 and P99, for the last 24 hours, 7 days, 30 days or all time. Days begin at midnight on your PC's clock, and the page says where the period begins.
 - **Notices tampering.** Clyde seals the settings that decide about programs. When something else changes or damages them, Clyde uses its copy, puts them back and tells you.
 - **Keeps what it saved, or tells you.** When Windows doesn't let Clyde save its timeline or statistics, it tries again every minute, and after three failures in a row **Health** says so. It never writes over what it saved before. **Clear log** deletes everything or nothing, and says which.
-- **Monitoring only**, if you want to see first what Clyde would close. It then logs every program and closes none.
+- **Scans files before you open them.** The **File Scanner** checks a file you drop on it, choose, or pick with **Scan with Clyde** in File Explorer, for Discord token grabbers and other malware: with Clyde's own rules, Microsoft Defender, Windows' check of its signature, Clyde's threat database, and VirusTotal by its SHA-256 if you add your own key. It never opens or runs the file, and reads it in an isolated reader. It reads archives and installers inside, explains everything it finds, keeps a history, and can put a file in an encrypted quarantine. **Download Protection** can scan your finished downloads. Clyde never says a file is safe: the best it says is that no known threats were detected.
 - **Lets you decide.** Allow a program you trust, block it again, or delete a grabber for good. What you allow is the file itself, so another file in its place is closed.
 - **Tells you right away** with a small pop-up in the corner of your screen: which program, and what Clyde did. **See details** opens its line in the log, with the file, who made it, what started it and why Clyde reacted.
 - **Stays out of the way.** The service uses next to no CPU and about 13 MB of memory when nothing happens in our tests, and at most 50 MB while every processor opened files at once. Clyde's window, with the bunny next to the clock and the pop-ups, starts when you sign in.
@@ -72,7 +72,7 @@ The installer puts Clyde in `C:\Program Files\Clyde`, installs the **Clyde Prote
 
 ## Privacy
 
-- **Clyde goes online only to check for updates**, and only when you click **Check now** or turn on automatic updates. It downloads a small file from this page's releases, and the new installer when there is one. It sends nothing about you: GitHub only sees an ordinary download from your internet address. No account, no cloud, no telemetry and no ads.
+- **Clyde goes online only to check for updates**, and only when you click **Check now** or turn on automatic updates. It downloads a small file from this page's releases, and the new installer when there is one. The File Scanner looks for a newer threat database here once a day, unless you turn that off, and asks VirusTotal about a file's SHA-256 only when you turned that on with your own key. It never uploads a file. Clyde sends nothing about you: GitHub only sees an ordinary download from your internet address. No account, no cloud, no telemetry and no ads.
 - **Updates are signed.** Each release comes with a file signed with Clyde's release key, which only Clyde's maker has. Clyde runs a new installer only if it matches that file exactly, so a changed download, or a release someone else put here, is never run.
 - **Help & docs** only opens the docs in your browser.
 - **Clyde never reads your token.** It only notices which program opens the files your token is kept in.
@@ -100,7 +100,7 @@ Clyde is a strong extra layer, not an antivirus.
 - While Discord or your browser has a token file open, Clyde can't hold it, and reacts right after the file is opened. A very fast grabber may read your token before Clyde closes it. In our tests of 2.3.0 on one PC, Clyde closed every test program 16 to 36 ms after it read the file, and those that sent what they read within that time got it out first: 6 of 20. Keep **two-factor authentication** on in Discord.
 - It can't hold back a grabber with administrator rights: such a program can stop the service. Keep **User Account Control** on in Windows, so it asks before a program gets them. Clyde tells you on its **Statistics** page when it is off.
 - It guards the token on your disk. It doesn't stop fake login pages, QR code login scams, or plugins and scripts that run inside Discord or your browser.
-- It doesn't scan for or remove malware. Keep Windows Security or another antivirus on.
+- Its File Scanner checks files you give it; it doesn't watch your whole PC or remove malware by itself. Keep Windows Security or another antivirus on.
 
 If Clyde blocked a grabber, change your Discord password, delete the grabber with **Delete file**, and run a full scan with your antivirus.
 
