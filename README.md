@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/kawat7622-collab/Clyde/releases/latest/download/Clyde-Installer.exe"><img src="https://img.shields.io/badge/Download%20for%20Windows-D97757?style=for-the-badge" alt="Download Clyde for Windows"></a>
+  <a href="https://github.com/kawat7622-collab/Clyde-DiscordTokenProtecter/releases/latest/download/Clyde-Installer.exe"><img src="https://img.shields.io/badge/Download%20for%20Windows-D97757?style=for-the-badge" alt="Download Clyde for Windows"></a>
   <a href="https://clyde-3.gitbook.io/clyde-docs/"><img src="https://img.shields.io/badge/Read%20the%20docs-3F3E3A?style=for-the-badge" alt="Read Clyde's docs"></a>
 </p>
 
@@ -41,7 +41,7 @@ Everything happens on your PC. Clyde never reads your token, and it goes online 
 
 ## Install
 
-1. Download **[Clyde-Installer.exe](https://github.com/kawat7622-collab/Clyde/releases/latest/download/Clyde-Installer.exe)**. The link always gives the newest version.
+1. Download **[Clyde-Installer.exe](https://github.com/kawat7622-collab/Clyde-DiscordTokenProtecter/releases/latest/download/Clyde-Installer.exe)**. The link always gives the newest version.
 2. Open it and choose **Yes** when Windows asks if it may make changes to your device.
 3. Choose **Install**, and then **Open Clyde**.
 
@@ -54,7 +54,7 @@ The installer puts Clyde in `C:\Program Files\Clyde`, installs the **Clyde Prote
 > [!NOTE]
 > The installer isn't signed with a code signing certificate yet, so Windows SmartScreen may say **Windows protected your PC**. Choose **More info** and then **Run anyway**, but only if you downloaded Clyde from this page.
 
-**Update:** open **Settings > Updates** in Clyde and click **Check now**. Or turn on **Update Clyde automatically** there, which is off by default: Clyde then checks [its releases](https://github.com/kawat7622-collab/Clyde/releases) a minute after it starts and every 3 minutes after that, and installs a new version right away. You can also open a newer installer. Your settings, allowed programs and statistics stay.
+**Update:** open **Settings > Updates** in Clyde and click **Check now**. Or turn on **Update Clyde automatically** there, which is off by default: Clyde then checks [its releases](https://github.com/kawat7622-collab/Clyde-DiscordTokenProtecter/releases) a minute after it starts and every 3 minutes after that, and installs a new version right away. You can also open a newer installer. Your settings, allowed programs and statistics stay.
 
 **Uninstall:** open **Settings > Apps > Installed apps** in Windows, find **Clyde** and choose **Uninstall**. The service goes too. Tick **Also delete my settings, allowed programs and statistics** if you want those gone too.
 
